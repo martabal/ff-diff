@@ -188,7 +188,7 @@ describe("getPathType", () => {
     const stats = {
       isFile: () => true,
       isDirectory: () => false,
-    } as Stats;
+    } as unknown as Stats;
 
     mockStat.mockResolvedValue(stats);
 
@@ -199,7 +199,7 @@ describe("getPathType", () => {
     const stats = {
       isFile: () => false,
       isDirectory: () => true,
-    } as Stats;
+    } as unknown as Stats;
 
     mockStat.mockResolvedValue(stats);
 
@@ -210,7 +210,7 @@ describe("getPathType", () => {
     const stats = {
       isFile: () => false,
       isDirectory: () => false,
-    } as Stats;
+    } as unknown as Stats;
 
     mockStat.mockResolvedValue(stats);
 

@@ -272,3 +272,19 @@ jobs:
 
       - name: Spell check code
         uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+
+  mise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
+        with:
+          # Only install mise itself; checking the lockfile needs no tools.
+          install: false
+          # Avoid restoring an older mise that lacks `lock --check`
+          cache: false
+
+      - run: mise lock --check

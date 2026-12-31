@@ -2,18 +2,46 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "enabledManagers": ["github-actions", "npm", "mise"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the hk version in hk.pkl",
+      "managerFilePatterns": ["**/hk.pkl"],
+      "matchStrings": [
+        "github\\.com/jdx/hk/releases/download/v(?<currentValue>[\\d.]+)/hk@[\\d.]+"
+      ],
+      "autoReplaceStringTemplate": "github.com/jdx/hk/releases/download/v{{{newValue}}}/hk@{{{newValue}}}",
+      "depNameTemplate": "hk",
+      "depTypeTemplate": "hk.pkl",
+      "packageNameTemplate": "jdx/hk",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
       "groupName": "ci-dependencies"
     },
     {
+      "description": "Default: group by manager",
+      "matchPackageNames": ["*"],
+      "groupName": "{{manager}}"
+    },
+    {
       "matchManagers": ["npm"],
       "groupName": "dev-dependencies"
     },
     {
+      "description": "Mise: one PR, including majors",
       "matchManagers": ["mise"],
-      "groupName": "tools-dependencies"
+      "groupName": "tools-dependencies",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "Group hk.pkl with the mise hk tool version",
+      "matchPackageNames": ["jdx/hk"],
+      "groupName": "hk"
     }
   ]
 }

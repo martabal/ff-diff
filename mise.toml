@@ -5,7 +5,7 @@ node = "26.15.1"
 pnpm = "12.31.0"
 rumdl = "v0.5.0"
 shellcheck = "0.12.0"
-typos = "1.53.0"
+typos = "1.54.1"
 
 [settings]
 experimental = true
